@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+        .clock {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+        }
+        .time-zone {
+            text-align: center;
+            margin: 0 10px;
+        }
+        .time-zone h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .time-zone p {
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock">
+        <div class="time-zone">
+            <h2>UTC</h2>
+            <p id="utc-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>EST</h2>
+            <p id="est-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>PST</h2>
+            <p id="pst-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>GMT</h2>
+            <p id="gmt-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>IST</h2>
+            <p id="ist-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>JST</h2>
+            <p id="jst-time">00:00:00</p>
+        </div>
+        <div class="time-zone">
+            <h2>AET</h2>
+            <p id="aet-time">00:00:00</p>
+        </div>
+    </div>
+    <script>
+        function updateTime() {
+            const utc = new Date();
+            document.getElementById('utc-time').innerText = utc.toUTCString().substring(17, 25);
+            document.getElementById('est-time').innerText = new Date(utc.getTime() - 5 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+            document.getElementById('pst-time').innerText = new Date(utc.getTime() - 8 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+            document.getElementById('gmt-time').innerText = new Date(utc.getTime() + 0 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+            document.getElementById('ist-time').innerText = new Date(utc.getTime() + 5.5 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+            document.getElementById('jst-time').innerText = new Date(utc.getTime() + 9 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+            document.getElementById('aet-time').innerText = new Date(utc.getTime() + 10 * 60 * 60 * 1000).toTimeString().substring(0, 8);
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
